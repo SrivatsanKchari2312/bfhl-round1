@@ -4,11 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BFHL — Node Hierarchy Processor</title>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Syne:wght@400;700;800;900&display=swap" rel="stylesheet" />
+ <!-- <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Syne:wght@400;700;800;900&display=swap" rel="stylesheet" />-->
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Bebas+Neue&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    :root {
+/* :root {
       --bg:        #07090f;
       --surface:   #0e1117;
       --surface2:  #141820;
@@ -21,7 +22,22 @@
       --muted:     #64748b;
       --mono:      'JetBrains Mono', monospace;
       --sans:      'Syne', sans-serif;
-    }
+    }*/
+
+:root {
+  --bg:        #0a0a0a;
+  --surface:   #141414;
+  --surface2:  #1c1c1c;
+  --border:    #2a2a2a;
+  --accent:    #c9a84c;
+  --accent2:   #e63946;
+  --danger:    #e63946;
+  --warn:      #d4a017;
+  --text:      #e8e8e8;
+  --muted:     #6b6b6b;
+  --mono:      'Courier Prime', monospace;
+  --sans:      'Bebas Neue', sans-serif;
+}
 
     html { background: var(--bg); color: var(--text); font-family: var(--mono); }
 
@@ -414,7 +430,7 @@
       padding: 20px;
       font-size: 0.78rem;
       overflow-x: auto;
-      color: #7dd3fc;
+      color: #FFD700;
       line-height: 1.7;
     }
 
@@ -430,8 +446,8 @@
 
 <header>
   <div class="logo-dot"></div>
-  <h1>BFHL / Node Processor</h1>
-  <span>POST /bfhl</span>
+  <h1>BFHL</h1>
+  <span>H.V</span>
 </header>
 
 <main>
@@ -449,7 +465,9 @@
         <div class="spinner"></div>
         <span>Process Nodes</span>
       </button>
-      <button class="btn-sample" onclick="loadSample()">Load Sample</button>
+      <!--<button class="btn-sample" onclick="loadSample()">Load Sample</button>-->
+      <button class="btn-sample" onclick="loadSample()">Load Sample 1 (16)</button>
+      <button class="btn-sample" onclick="loadSample2()">Load Sample 2 (50)</button>
       <button class="btn-clear" onclick="clearAll()">Clear</button>
     </div>
   </div>
@@ -504,6 +522,26 @@
 
   function loadSample() {
     document.getElementById('input').value = SAMPLE;
+  }
+  const SAMPLE2 = JSON.stringify([
+      "A->B","B->C","C->D","D->E","E->F",
+      "G->H","G->I","H->J","I->K","J->L","K->M",
+      "N->O","N->P","O->Q","P->R","Q->S","R->T",
+      "U->V","V->W","W->U",
+      "X->Y","X->Z",
+      "A->B",
+      "G->H","G->H",
+      "N->O",
+        "B->D",
+        "H->K",
+        "hello","1->2","AB->C","a->b","A->A","A->",
+        "->B","A-B","","A->BC","123","A->1",
+        " -> ","a->B","A->b","@->B","Z->Z","1->A",
+        "AA->BB","!->?","A--B","A->!"
+    ], null, 2);
+
+  function loadSample2() {
+    document.getElementById('input').value = SAMPLE2;
   }
 
   function clearAll() {
